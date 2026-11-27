@@ -32,7 +32,8 @@ RUN \
     pcsc-lite-libs && \
   echo "**** compile oscam ****" && \
   if [ -z ${OSCAM_VERSION+x} ]; then \
-    OSCAM_VERSION=$(curl -s https://git.streamboard.info/api/v4/projects/11/repository/tags | jq -r '.[0].name'); \
+    #OSCAM_VERSION=$(curl -s https://git.streamboard.info/api/v4/projects/11/repository/tags | jq -r '.[0].name'); \
+    OSCAM_VERSION=$(git ls-remote --tags --sort=-v:refname https://git.streamboard.info/common/oscam.git | head -n 1 | sed 's#.*refs/tags/##; s#\^{}$##'); \
   fi && \
   git clone \
     --branch "${OSCAM_VERSION}" \
