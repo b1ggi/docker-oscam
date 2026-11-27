@@ -32,14 +32,14 @@ RUN \
     pcsc-lite-libs && \
   echo "**** compile oscam ****" && \
   if [ -z ${OSCAM_VERSION+x} ]; then \
-    OSCAM_VERSION=$(curl -s https://git.streamboard.tv/api/v4/projects/11/repository/tags | jq -r '.[0].name'); \
+    OSCAM_VERSION=$(curl -s https://git.streamboard.info/api/v4/projects/11/repository/tags | jq -r '.[0].name'); \
   fi && \
   git clone \
     --branch "${OSCAM_VERSION}" \
     --depth 1 \
     --recurse-submodules \
     --shallow-submodules \
-    https://git.streamboard.tv/common/oscam \
+    https://git.streamboard.info/common/oscam \
     /tmp/oscam && \
   cd /tmp/oscam && \
   ./config.sh \
