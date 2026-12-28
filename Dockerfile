@@ -40,9 +40,13 @@ RUN \
     --depth 1 \
     --recurse-submodules \
     --shallow-submodules \
-    https://git.streamboard.info/common/oscam \
+    https://git.streamboard.info/common/oscam.git \
     /tmp/oscam && \
   cd /tmp/oscam && \
+  if [ -z ${OSCAM_VERSION+x} ]; then \
+    OSCAM_VERSION=$(git tag --sort=-creatordate | head -n 1); \
+  fi && \
+  git checkout "${OSCAM_VERSION}" && \
   ./config.sh \
     --enable all \
     --disable \
