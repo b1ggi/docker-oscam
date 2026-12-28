@@ -206,7 +206,7 @@ pipeline {
       steps{
         script{
           env.EXT_RELEASE = sh(
-            script: ''' curl -s https://git.streamboard.tv/api/v4/projects/11/repository/tags | jq -r '.[0].name' ''',
+            script: ''' git ls-remote --tags --refs --sort=-v:refname https://git.streamboard.info/common/oscam.git | sed -E 's|.*refs/tags/([0-9]*).*|\\1|g' | head -n 1 ''',
             returnStdout: true).trim()
             env.RELEASE_LINK = 'custom_command'
         }
