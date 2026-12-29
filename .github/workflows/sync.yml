@@ -36,7 +36,7 @@ jobs:
           echo "origin_branch=$ORIGIN_BRANCH" >> "$GITHUB_OUTPUT"
           echo "upstream_branch=$UPSTREAM_BRANCH" >> "$GITHUB_OUTPUT"
 
-      - name: Sync and rebase own commits
+      - name: Sync and preserve fork changes
         env:
           ORIGIN_BRANCH: ${{ steps.branches.outputs.origin_branch }}
           UPSTREAM_BRANCH: ${{ steps.branches.outputs.upstream_branch }}
@@ -52,6 +52,6 @@ jobs:
             exit 0
           fi
 
-          git rebase "upstream/$UPSTREAM_BRANCH"
-          git push origin "$ORIGIN_BRANCH" --force-with-lease
+          git merge --no-edit -X ours "upstream/$UPSTREAM_BRANCH"
+          git push origin "$ORIGIN_BRANCH"
           #git push origin --tags
